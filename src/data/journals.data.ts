@@ -49,6 +49,15 @@ export const JOURNALS_META = [
         description:      "Our second edition. Storm season recap, testimonials, and the behind of scenes of our work.",
         cloudinaryFolder: "journals/july-2026",
     },
+    {
+        slug:             "august-september-2026",
+        title:            "August - September 2026",
+        edition:          "Vol. 3",
+        publishedAt:      "2026-08-01",
+        pageCount:        30,
+        description:      "Our third edition. Storm season recap, testimonials, and the behind of scenes of our work.",
+        cloudinaryFolder: "journals/august-september-2026",
+    },
     // Agrega más tomos aquí — solo metadata, sin URLs
     // {
     //     slug:             "february-2025",
