@@ -265,35 +265,38 @@ export const FloatingActions = () => {
                 Top
             </button>
 
-            {/* Contact widget — Fall Edition */}
+            {/* Contact widget — Christmas Edition */}
             <div className={`${styles.contactContainer} ${mounted ? styles.contactVisible : styles.contactHidden}`}>
                 <div className={styles.chatWrapper}>
                     {showBubble && (
                         <div className={styles.chatBubble} style={{ position: "relative" }}>
-                            {/* Hoja de otoño decorativa arriba del bocadillo */}
+                            {/* Acebo navideño decorativo arriba del bocadillo */}
                             <svg
-                                viewBox="0 0 64 64"
+                                viewBox="0 0 24 24"
                                 width="40"
                                 height="40"
                                 aria-hidden="true"
-                                style={{ position: "absolute", top: "-24px", left: "12px", transform: "rotate(-18deg)", pointerEvents: "none", filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.2))" }}
+                                style={{ position: "absolute", top: "-24px", left: "12px", transform: "rotate(-12deg)", pointerEvents: "none", filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.2))" }}
                             >
-                                {/* Hoja de arce */}
+                                {/* Hoja izquierda */}
                                 <path
-                                    d="M32 4 L38 16 L47 11 L44 25 L58 22 L50 33 L58 39 L44 41 L46 48 L35 45 L32 58 L29 45 L18 48 L20 41 L6 39 L14 33 L6 22 L20 25 L17 11 L26 16 Z"
-                                    fill="#d95d00"
+                                    d="M11 11.5c-1.2-.6-2-1.9-3.3-1.7-1.3.2-1.5-1-2.8-1.1-1.1-.1-1.9-1.2-3-.8.3 1.1-.2 2.1.9 2.9-.8 1.2.2 2.1.1 3.3 1 .5 1.8 1.6 3 1.2.7 1.1 2 1 3.1.7 1.8-.5 2.8-2.1 2-4.5z"
+                                    fill="#1f7a3a"
                                 />
-                                {/* Sombreado */}
+                                <path d="M3.2 10.6c2.2.9 4.7 1.9 7.2 2.6" stroke="#0f4d22" strokeWidth="0.8" strokeLinecap="round" fill="none" opacity="0.7" />
+                                {/* Hoja derecha */}
                                 <path
-                                    d="M32 4 L38 16 L47 11 L44 25 L58 22 L50 33 L58 39 L44 41 L46 48 L35 45 L32 58 Z"
-                                    fill="#f08a1c"
-                                    opacity="0.55"
+                                    d="M13 11.5c1.2-.6 2-1.9 3.3-1.7 1.3.2 1.5-1 2.8-1.1 1.1-.1 1.9-1.2 3-.8-.3 1.1.2 2.1-.9 2.9.8 1.2-.2 2.1-.1 3.3-1 .5-1.8 1.6-3 1.2-.7 1.1-2 1-3.1.7-1.8-.5-2.8-2.1-2-4.5z"
+                                    fill="#2a9348"
                                 />
-                                {/* Nervadura central + laterales */}
-                                <path d="M32 58 L32 14" stroke="#7a2f00" strokeWidth="1.6" strokeLinecap="round" />
-                                <path d="M32 40 L22 31 M32 40 L42 31 M32 30 L24 22 M32 30 L40 22" stroke="#7a2f00" strokeWidth="1.1" strokeLinecap="round" opacity="0.7" />
-                                {/* Tallo */}
-                                <path d="M32 58 L32 63" stroke="#5c2000" strokeWidth="2.2" strokeLinecap="round" />
+                                <path d="M20.8 10.6c-2.2.9-4.7 1.9-7.2 2.6" stroke="#0f4d22" strokeWidth="0.8" strokeLinecap="round" fill="none" opacity="0.7" />
+                                {/* Bayas */}
+                                <circle cx="10.4" cy="14.6" r="2.3" fill="#c8102e" />
+                                <circle cx="14.2" cy="14.9" r="2.3" fill="#d9182f" />
+                                <circle cx="12.2" cy="17.6" r="2.3" fill="#b30d27" />
+                                <circle cx="9.7" cy="13.9" r="0.6" fill="#ffffff" opacity="0.7" />
+                                <circle cx="13.5" cy="14.2" r="0.6" fill="#ffffff" opacity="0.7" />
+                                <circle cx="11.5" cy="16.9" r="0.6" fill="#ffffff" opacity="0.7" />
                             </svg>
 
                             <button className={styles.closeBtn} onClick={() => setShowBubble(false)}>×</button>
@@ -307,7 +310,7 @@ export const FloatingActions = () => {
                             >
                                 Welcome to Advanced Roofing!
                             </strong>
-                            <p>Get your roof ready before winter hits! How can we help today?</p>
+                            <p>Happy Holidays! Keep your home safe and warm this winter. How can we help today?</p>
                             <div className={styles.bubbleTriangle}></div>
                         </div>
                     )}
