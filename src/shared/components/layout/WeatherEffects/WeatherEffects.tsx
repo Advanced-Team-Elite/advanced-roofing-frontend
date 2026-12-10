@@ -9,12 +9,13 @@ interface Props {
     forcedSeason: Season;
 }
 
-// ✅ Generador estático de Partículas de Granizo
+// ✅ Generador estático de Partículas de Granizo (repartidas en todo el ancho)
 function generateParticles(seed: number, count: number) {
-    const rng = (i: number) => ((Math.sin(seed + i) * 43758.5453) % 1 + 1) % 1;
+    const rng = (i: number) => ((Math.sin(seed + i * 12.9898) * 43758.5453) % 1 + 1) % 1;
     return Array.from({ length: count }, (_, i) => ({
         id: i,
-        left: `${rng(i * 3) * 120}%`,
+        // una partícula por franja + variación dentro de la franja
+        left: `${((i + rng(i * 3)) / count) * 100}%`,
         fallDelay: `${rng(i * 3 + 1) * -5}s`,
         fallDuration: `${0.8 + rng(i * 3 + 2) * 0.6}s`,
         size: `${18 + rng(i * 5) * 12}px`,
