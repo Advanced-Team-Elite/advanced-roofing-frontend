@@ -18,7 +18,7 @@ function generateParticles(seed: number, count: number) {
         left: `${((i + rng(i * 3)) / count) * 100}%`,
         fallDelay: `${rng(i * 3 + 1) * -5}s`,
         fallDuration: `${0.8 + rng(i * 3 + 2) * 0.6}s`,
-        size: `${18 + rng(i * 5) * 12}px`,
+        size: `${18 + rng(i * 5) * 5}px`,
         opacity: 0.8 + rng(i * 7) * 0.2,
     }));
 }
