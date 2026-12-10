@@ -163,7 +163,7 @@ const ContactForm = () => {
             <h3 className={styles.title}>Get Started</h3>
             <p className={styles.description}>
                 At Advanced Roofing Team Construction, we're always ready to take your call!
-                Give us a call at (815) 409-9641 or fill out the form below
+                Give us a call at (877) 945-6565 or fill out the form below
                 to contact one of our team members.
             </p>
 
