@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 
 // ── Acebo pequeño para la etiqueta navideña ──────────────────
@@ -22,8 +23,57 @@ function HollyIcon({ size = 16 }: { size?: number }) {
 }
 
 export default function NiceJobReviewsSection() {
+    const sectionRef = useRef<HTMLElement>(null);
+    const badgeRef = useRef<HTMLDivElement>(null);
+    const [loadSdk, setLoadSdk] = useState(false);
+    const [badgeReady, setBadgeReady] = useState(false);
+
+    // Carga el SDK solo cuando la sección está cerca de la pantalla
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el) return;
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setLoadSdk(true);
+                    io.disconnect();
+                }
+            },
+            { rootMargin: '600px' } // empieza a cargar 600px antes de llegar
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
+    // Oculta el skeleton cuando el SDK de NiceJob inyecta el badge
+    // Oculta el skeleton cuando el badge ya tiene su alto real (no solo el loader)
+    useEffect(() => {
+        if (!loadSdk) return;
+        const el = badgeRef.current;
+        if (!el) return;
+
+        const ro = new ResizeObserver(() => {
+            if (el.offsetHeight > 200) {
+                setBadgeReady(true);
+                ro.disconnect();
+            }
+        });
+        ro.observe(el);
+
+        // Respaldo: si el SDK no carga, no dejar el skeleton para siempre
+        const t = setTimeout(() => {
+            setBadgeReady(true);
+            ro.disconnect();
+        }, 8000);
+
+        return () => {
+            ro.disconnect();
+            clearTimeout(t);
+        };
+    }, [loadSdk]);
+
     return (
-        <section className="w-full bg-[#F2F2F2] py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <section ref={sectionRef} className="w-full bg-[#F2F2F2] py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
 
             {/* Esfera navideña — top right */}
             <svg className="absolute -top-6 right-0 w-72 h-72 opacity-[0.08] pointer-events-none select-none" viewBox="0 0 100 100" fill="none">
@@ -100,9 +150,57 @@ export default function NiceJobReviewsSection() {
             <div className="max-w-7xl mx-auto relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center rounded-none p-4 sm:p-6 md:p-10">
 
-                    {/* Columna Izquierda: El Trust Badge centrado */}
+                    {/* Columna Izquierda: Trust Badge con skeleton mientras carga */}
                     <div className="flex justify-center w-full">
-                        <div className="nj-badge" data-show-reviews="1" />
+                        <div className="relative w-full max-w-[320px] min-h-[510px]">
+
+                            {/* Skeleton */}
+                            <div
+                                aria-hidden="true"
+                                className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${badgeReady ? 'opacity-0' : 'opacity-100'}`}
+                            >
+                                <div className="h-full rounded-lg bg-white shadow-md p-6 animate-pulse">
+                                    {/* Rated + reviews */}
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                            <div className="h-4 w-4 rounded-full bg-gray-200" />
+                                            <div className="h-3 w-10 rounded bg-gray-200" />
+                                        </div>
+                                        <div className="h-3 w-20 rounded bg-gray-200" />
+                                    </div>
+                                    <div className="mt-3 h-3 w-28 rounded bg-gray-200" />
+
+                                    {/* Puntaje + estrellas por plataforma */}
+                                    <div className="mt-4 flex items-start justify-between">
+                                        <div>
+                                            <div className="h-12 w-20 rounded bg-gray-200" />
+                                            <div className="mt-3 h-5 w-32 rounded bg-gray-200" />
+                                        </div>
+                                        <div className="space-y-3 pt-2">
+                                            <div className="h-3.5 w-24 rounded bg-gray-200" />
+                                            <div className="h-3.5 w-24 rounded bg-gray-200" />
+                                        </div>
+                                    </div>
+
+                                    <div className="my-6 h-px w-full bg-gray-200" />
+
+                                    {/* Reseñas */}
+                                    {[0, 1, 2].map((i) => (
+                                        <div key={i} className="mb-7 flex items-start gap-4">
+                                            <div className="h-10 w-10 shrink-0 rounded-full bg-gray-200" />
+                                            <div className="flex-1 space-y-2.5 pt-1">
+                                                <div className="h-3.5 w-full rounded bg-gray-200" />
+                                                <div className="h-3.5 w-5/6 rounded bg-gray-200" />
+                                                <div className="h-3.5 w-2/3 rounded bg-gray-200" />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Badge real de NiceJob */}
+                            <div ref={badgeRef} className="nj-badge" data-show-reviews="1" />
+                        </div>
                     </div>
 
                     {/* Columna Derecha: Texto explicativo y botón */}
@@ -135,10 +233,13 @@ export default function NiceJobReviewsSection() {
                 </div>
             </div>
 
-            <Script
-                src="https://cdn.nicejob.co/js/sdk.min.js?id=7831c254-c2ab-4227-b769-bdeaec036bef"
-                strategy="lazyOnload"
-            />
+            {/* El SDK se carga solo cuando la sección está cerca de la pantalla */}
+            {loadSdk && (
+                <Script
+                    src="https://cdn.nicejob.co/js/sdk.min.js?id=7831c254-c2ab-4227-b769-bdeaec036bef"
+                    strategy="afterInteractive"
+                />
+            )}
         </section>
     );
 }
