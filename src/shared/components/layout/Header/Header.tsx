@@ -5,6 +5,35 @@ import Link from 'next/link';
 import styles from './Header.module.css';
 import {FacebookIcon, GoogleBusinessIcon, HouzzIcon, NextdoorIcon, XIcon, YelpIcon} from "@/shared/Icons/Icons";
 
+// ── Decoración navideña (SVG) ────────────────────────────────
+function HollyIcon({ size = 20 }: { size?: number }) {
+    return (
+        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
+            <path d="M11 11.5c-1.2-.6-2-1.9-3.3-1.7-1.3.2-1.5-1-2.8-1.1-1.1-.1-1.9-1.2-3-.8.3 1.1-.2 2.1.9 2.9-.8 1.2.2 2.1.1 3.3 1 .5 1.8 1.6 3 1.2.7 1.1 2 1 3.1.7 1.8-.5 2.8-2.1 2-4.5z" fill="#1f7a3a" />
+            <path d="M13 11.5c1.2-.6 2-1.9 3.3-1.7 1.3.2 1.5-1 2.8-1.1 1.1-.1 1.9-1.2 3-.8-.3 1.1.2 2.1-.9 2.9.8 1.2-.2 2.1-.1 3.3-1 .5-1.8 1.6-3 1.2-.7 1.1-2 1-3.1.7-1.8-.5-2.8-2.1-2-4.5z" fill="#2a9348" />
+            <circle cx="10.4" cy="14.6" r="2.3" fill="#c8102e" />
+            <circle cx="14.2" cy="14.9" r="2.3" fill="#d9182f" />
+            <circle cx="12.2" cy="17.6" r="2.3" fill="#b30d27" />
+            <circle cx="9.7" cy="13.9" r="0.6" fill="#ffffff" opacity="0.7" />
+            <circle cx="13.5" cy="14.2" r="0.6" fill="#ffffff" opacity="0.7" />
+            <circle cx="11.5" cy="16.9" r="0.6" fill="#ffffff" opacity="0.7" />
+        </svg>
+    );
+}
+
+function OrnamentIcon({ size = 20 }: { size?: number }) {
+    return (
+        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
+            <path d="M12 1.6v2.2" stroke="#8a6d1d" strokeWidth="1" strokeLinecap="round" />
+            <rect x="9.6" y="3.6" width="4.8" height="2.4" rx="0.7" fill="#d4a017" />
+            <circle cx="12" cy="14" r="8" fill="#c8102e" />
+            <path d="M5.1 17.6c2.2 2.4 7.2 3.7 11.4 1.4 1.4-.8 2.3-1.9 2.8-3.2C18.7 20.6 12 23 7.6 20.2c-1.2-.8-2.1-1.6-2.5-2.6z" fill="#8f0a20" opacity="0.65" />
+            <path d="M4.3 13.4c4.8 2.2 10.6 2.2 15.4 0" stroke="#f2cc4e" strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.9" />
+            <ellipse cx="8.6" cy="10.4" rx="1.7" ry="2.9" fill="#ffffff" opacity="0.4" transform="rotate(25 8.6 10.4)" />
+        </svg>
+    );
+}
+
 export const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [view, setView] = useState('main');
@@ -39,7 +68,11 @@ export const Header = () => {
         <header className={styles.headerContainer}>
             {/* TOP BAR - Desktop */}
             <div className={styles.topBar}>
-                <span>Season's Greetings, Des Plaines!</span>
+                {/* Navidad — después de las fiestas, cambiar por "Happy New Year, Des Plaines!" o el mensaje de la nueva temporada */}
+                <span className="inline-flex items-center gap-2">
+                    Merry Christmas, Des Plaines!
+                    <OrnamentIcon size={20} />
+                </span>
                 <div className="flex items-center gap-6">
                     <Link href="/areas-we-serve" className={styles.topBarNavLink}>Areas We Serve</Link>
                     <Link href="/financing" className={styles.topBarNavLink}>Financing</Link>
