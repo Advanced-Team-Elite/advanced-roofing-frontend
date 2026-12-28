@@ -5,31 +5,48 @@ import Link from 'next/link';
 import styles from './Header.module.css';
 import {FacebookIcon, GoogleBusinessIcon, HouzzIcon, NextdoorIcon, XIcon, YelpIcon} from "@/shared/Icons/Icons";
 
-// ── Decoración navideña (SVG) ────────────────────────────────
-function HollyIcon({ size = 20 }: { size?: number }) {
+// ── Decoración de Año Nuevo (SVG) ────────────────────────────
+// Fuegos artificiales: rayos rojos y azules con centro blanco
+function FireworkIcon({ size = 22 }: { size?: number }) {
     return (
         <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
-            <path d="M11 11.5c-1.2-.6-2-1.9-3.3-1.7-1.3.2-1.5-1-2.8-1.1-1.1-.1-1.9-1.2-3-.8.3 1.1-.2 2.1.9 2.9-.8 1.2.2 2.1.1 3.3 1 .5 1.8 1.6 3 1.2.7 1.1 2 1 3.1.7 1.8-.5 2.8-2.1 2-4.5z" fill="#1f7a3a" />
-            <path d="M13 11.5c1.2-.6 2-1.9 3.3-1.7 1.3.2 1.5-1 2.8-1.1 1.1-.1 1.9-1.2 3-.8-.3 1.1.2 2.1-.9 2.9.8 1.2-.2 2.1-.1 3.3-1 .5-1.8 1.6-3 1.2-.7 1.1-2 1-3.1.7-1.8-.5-2.8-2.1-2-4.5z" fill="#2a9348" />
-            <circle cx="10.4" cy="14.6" r="2.3" fill="#c8102e" />
-            <circle cx="14.2" cy="14.9" r="2.3" fill="#d9182f" />
-            <circle cx="12.2" cy="17.6" r="2.3" fill="#b30d27" />
-            <circle cx="9.7" cy="13.9" r="0.6" fill="#ffffff" opacity="0.7" />
-            <circle cx="13.5" cy="14.2" r="0.6" fill="#ffffff" opacity="0.7" />
-            <circle cx="11.5" cy="16.9" r="0.6" fill="#ffffff" opacity="0.7" />
+            <g strokeWidth="1.8" strokeLinecap="round">
+                <path d="M12 2.5v4.5" stroke="#c8102e" />
+                <path d="M12 17v4.5" stroke="#c8102e" />
+                <path d="M2.5 12H7" stroke="#00589e" />
+                <path d="M17 12h4.5" stroke="#00589e" />
+                <path d="M5.3 5.3l3.2 3.2" stroke="#00589e" />
+                <path d="M15.5 15.5l3.2 3.2" stroke="#00589e" />
+                <path d="M18.7 5.3l-3.2 3.2" stroke="#c8102e" />
+                <path d="M8.5 15.5l-3.2 3.2" stroke="#c8102e" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#ffffff" stroke="#7a5a00" strokeWidth="0.8" />
         </svg>
     );
 }
 
-function OrnamentIcon({ size = 20 }: { size?: number }) {
+// Dos copas de champagne brindando
+function ChampagneIcon({ size = 22 }: { size?: number }) {
     return (
         <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
-            <path d="M12 1.6v2.2" stroke="#8a6d1d" strokeWidth="1" strokeLinecap="round" />
-            <rect x="9.6" y="3.6" width="4.8" height="2.4" rx="0.7" fill="#d4a017" />
-            <circle cx="12" cy="14" r="8" fill="#c8102e" />
-            <path d="M5.1 17.6c2.2 2.4 7.2 3.7 11.4 1.4 1.4-.8 2.3-1.9 2.8-3.2C18.7 20.6 12 23 7.6 20.2c-1.2-.8-2.1-1.6-2.5-2.6z" fill="#8f0a20" opacity="0.65" />
-            <path d="M4.3 13.4c4.8 2.2 10.6 2.2 15.4 0" stroke="#f2cc4e" strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.9" />
-            <ellipse cx="8.6" cy="10.4" rx="1.7" ry="2.9" fill="#ffffff" opacity="0.4" transform="rotate(25 8.6 10.4)" />
+            <g transform="translate(8.2 12.5) rotate(-18)">
+                <path d="M-2.4 -8 L2.4 -8 L1.7 1 Q0 3 -1.7 1 Z" fill="#ffffff" fillOpacity="0.45" stroke="#00589e" strokeWidth="1" strokeLinejoin="round" />
+                <path d="M-2.1 -4.5 L2.1 -4.5 L1.6 1 Q0 2.6 -1.6 1 Z" fill="#b8860b" />
+                <path d="M0 3 V8" stroke="#00589e" strokeWidth="1.1" strokeLinecap="round" />
+                <path d="M-2.2 8.3 H2.2" stroke="#00589e" strokeWidth="1.2" strokeLinecap="round" />
+                <circle cx="-0.6" cy="-1.5" r="0.5" fill="#ffffff" />
+                <circle cx="0.7" cy="-3" r="0.4" fill="#ffffff" />
+            </g>
+            <g transform="translate(15.8 12.5) rotate(18)">
+                <path d="M-2.4 -8 L2.4 -8 L1.7 1 Q0 3 -1.7 1 Z" fill="#ffffff" fillOpacity="0.45" stroke="#00589e" strokeWidth="1" strokeLinejoin="round" />
+                <path d="M-2.1 -4.5 L2.1 -4.5 L1.6 1 Q0 2.6 -1.6 1 Z" fill="#b8860b" />
+                <path d="M0 3 V8" stroke="#00589e" strokeWidth="1.1" strokeLinecap="round" />
+                <path d="M-2.2 8.3 H2.2" stroke="#00589e" strokeWidth="1.2" strokeLinecap="round" />
+                <circle cx="0.6" cy="-1.5" r="0.5" fill="#ffffff" />
+                <circle cx="-0.7" cy="-3" r="0.4" fill="#ffffff" />
+            </g>
+            {/* Destello del brindis */}
+            <path d="M12 1.2v3.2M10.4 2.8h3.2" stroke="#c8102e" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
     );
 }
@@ -68,10 +85,10 @@ export const Header = () => {
         <header className={styles.headerContainer}>
             {/* TOP BAR - Desktop */}
             <div className={styles.topBar}>
-                {/* Navidad — después de las fiestas, cambiar por "Happy New Year, Des Plaines!" o el mensaje de la nueva temporada */}
+                {/* Año Nuevo — después de la primera semana de enero, cambiar por el mensaje de la nueva temporada */}
                 <span className="inline-flex items-center gap-2">
-                    Merry Christmas, Des Plaines!
-                    <OrnamentIcon size={20} />
+                    Happy New Year, Des Plaines!
+                    <FireworkIcon size={22} />
                 </span>
                 <div className="flex items-center gap-6">
                     <Link href="/areas-we-serve" className={styles.topBarNavLink}>Areas We Serve</Link>
