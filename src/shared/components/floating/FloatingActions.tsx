@@ -270,33 +270,41 @@ export const FloatingActions = () => {
                 <div className={styles.chatWrapper}>
                     {showBubble && (
                         <div className={styles.chatBubble} style={{ position: "relative" }}>
-                            {/* Acebo navideño decorativo arriba del bocadillo */}
+                            {/* Año Nuevo — copas de champagne decorativas arriba del bocadillo */}
                             <svg
-                                viewBox="0 0 24 24"
-                                width="40"
-                                height="40"
+                                viewBox="0 0 48 40"
+                                width="52"
+                                height="43"
                                 aria-hidden="true"
-                                style={{ position: "absolute", top: "-24px", left: "12px", transform: "rotate(-12deg)", pointerEvents: "none", filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.2))" }}
+                                style={{ position: "absolute", top: "-30px", left: "10px", pointerEvents: "none", filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.2))" }}
                             >
-                                {/* Hoja izquierda */}
-                                <path
-                                    d="M11 11.5c-1.2-.6-2-1.9-3.3-1.7-1.3.2-1.5-1-2.8-1.1-1.1-.1-1.9-1.2-3-.8.3 1.1-.2 2.1.9 2.9-.8 1.2.2 2.1.1 3.3 1 .5 1.8 1.6 3 1.2.7 1.1 2 1 3.1.7 1.8-.5 2.8-2.1 2-4.5z"
-                                    fill="#1f7a3a"
-                                />
-                                <path d="M3.2 10.6c2.2.9 4.7 1.9 7.2 2.6" stroke="#0f4d22" strokeWidth="0.8" strokeLinecap="round" fill="none" opacity="0.7" />
-                                {/* Hoja derecha */}
-                                <path
-                                    d="M13 11.5c1.2-.6 2-1.9 3.3-1.7 1.3.2 1.5-1 2.8-1.1 1.1-.1 1.9-1.2 3-.8-.3 1.1.2 2.1-.9 2.9.8 1.2-.2 2.1-.1 3.3-1 .5-1.8 1.6-3 1.2-.7 1.1-2 1-3.1.7-1.8-.5-2.8-2.1-2-4.5z"
-                                    fill="#2a9348"
-                                />
-                                <path d="M20.8 10.6c-2.2.9-4.7 1.9-7.2 2.6" stroke="#0f4d22" strokeWidth="0.8" strokeLinecap="round" fill="none" opacity="0.7" />
-                                {/* Bayas */}
-                                <circle cx="10.4" cy="14.6" r="2.3" fill="#c8102e" />
-                                <circle cx="14.2" cy="14.9" r="2.3" fill="#d9182f" />
-                                <circle cx="12.2" cy="17.6" r="2.3" fill="#b30d27" />
-                                <circle cx="9.7" cy="13.9" r="0.6" fill="#ffffff" opacity="0.7" />
-                                <circle cx="13.5" cy="14.2" r="0.6" fill="#ffffff" opacity="0.7" />
-                                <circle cx="11.5" cy="16.9" r="0.6" fill="#ffffff" opacity="0.7" />
+                                {/* Copa izquierda */}
+                                <g transform="translate(17 23) rotate(-18) scale(1.7)">
+                                    <path d="M-2.4 -8 L2.4 -8 L1.7 1 Q0 3 -1.7 1 Z" fill="#ffffff" fillOpacity="0.55" stroke="#00589e" strokeWidth="0.7" strokeLinejoin="round" />
+                                    <path d="M-2.1 -4.5 L2.1 -4.5 L1.6 1 Q0 2.6 -1.6 1 Z" fill="#e0a400" />
+                                    <path d="M0 3 V8" stroke="#00589e" strokeWidth="0.8" strokeLinecap="round" />
+                                    <path d="M-2.2 8.3 H2.2" stroke="#00589e" strokeWidth="0.9" strokeLinecap="round" />
+                                    <circle cx="-0.6" cy="-1.5" r="0.45" fill="#ffffff" />
+                                    <circle cx="0.7" cy="-3" r="0.35" fill="#ffffff" />
+                                </g>
+                                {/* Copa derecha */}
+                                <g transform="translate(31.5 23) rotate(18) scale(1.7)">
+                                    <path d="M-2.4 -8 L2.4 -8 L1.7 1 Q0 3 -1.7 1 Z" fill="#ffffff" fillOpacity="0.55" stroke="#00589e" strokeWidth="0.7" strokeLinejoin="round" />
+                                    <path d="M-2.1 -4.5 L2.1 -4.5 L1.6 1 Q0 2.6 -1.6 1 Z" fill="#e0a400" />
+                                    <path d="M0 3 V8" stroke="#00589e" strokeWidth="0.8" strokeLinecap="round" />
+                                    <path d="M-2.2 8.3 H2.2" stroke="#00589e" strokeWidth="0.9" strokeLinecap="round" />
+                                    <circle cx="0.6" cy="-1.5" r="0.45" fill="#ffffff" />
+                                    <circle cx="-0.7" cy="-3" r="0.35" fill="#ffffff" />
+                                </g>
+                                {/* Destello del brindis */}
+                                <path d="M24 1.5v6M21 4.5h6" stroke="#c8102e" strokeWidth="1.6" strokeLinecap="round" />
+                                {/* Destellos dorados */}
+                                <path d="M42 6l1.2 3.2 3.2 1.2-3.2 1.2L42 14.8l-1.2-3.2-3.2-1.2 3.2-1.2z" fill="#e0a400" />
+                                <path d="M6 8l.9 2.3 2.3.9-2.3.9L6 14.4l-.9-2.3-2.3-.9 2.3-.9z" fill="#e0a400" />
+                                {/* Confeti */}
+                                <circle cx="35" cy="3.5" r="1.2" fill="#c8102e" />
+                                <circle cx="12" cy="3" r="1.2" fill="#00589e" />
+                                <circle cx="45" cy="17" r="1" fill="#00589e" />
                             </svg>
 
                             <button className={styles.closeBtn} onClick={() => setShowBubble(false)}>×</button>
@@ -310,7 +318,7 @@ export const FloatingActions = () => {
                             >
                                 Welcome to Advanced Roofing!
                             </strong>
-                            <p>Happy Holidays! Keep your home safe and warm this winter. How can we help today?</p>
+                            <p>Happy New Year! Here&apos;s to a strong, safe roof in 2027. How can we help today?</p>
                             <div className={styles.bubbleTriangle}></div>
                         </div>
                     )}
