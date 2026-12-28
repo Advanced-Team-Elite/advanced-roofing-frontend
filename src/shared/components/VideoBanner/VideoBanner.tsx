@@ -15,44 +15,60 @@ interface VideoBannerProps {
     showSubtitle?: boolean;
 }
 
-// ── Decoración navideña (SVG) ────────────────────────────────
-function HollyIcon({ size = 20 }: { size?: number }) {
+// ── Decoración de Año Nuevo (SVG) ────────────────────────────
+// Fuegos artificiales (para fondo oscuro): rayos dorados y blancos
+function FireworkIcon({ size = 20 }: { size?: number }) {
     return (
         <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
-            <path d="M11 11.5c-1.2-.6-2-1.9-3.3-1.7-1.3.2-1.5-1-2.8-1.1-1.1-.1-1.9-1.2-3-.8.3 1.1-.2 2.1.9 2.9-.8 1.2.2 2.1.1 3.3 1 .5 1.8 1.6 3 1.2.7 1.1 2 1 3.1.7 1.8-.5 2.8-2.1 2-4.5z" fill="#1f7a3a" />
-            <path d="M13 11.5c1.2-.6 2-1.9 3.3-1.7 1.3.2 1.5-1 2.8-1.1 1.1-.1 1.9-1.2 3-.8-.3 1.1.2 2.1-.9 2.9.8 1.2-.2 2.1-.1 3.3-1 .5-1.8 1.6-3 1.2-.7 1.1-2 1-3.1.7-1.8-.5-2.8-2.1-2-4.5z" fill="#2a9348" />
-            <circle cx="10.4" cy="14.6" r="2.3" fill="#c8102e" />
-            <circle cx="14.2" cy="14.9" r="2.3" fill="#d9182f" />
-            <circle cx="12.2" cy="17.6" r="2.3" fill="#b30d27" />
-            <circle cx="9.7" cy="13.9" r="0.6" fill="#ffffff" opacity="0.7" />
-            <circle cx="13.5" cy="14.2" r="0.6" fill="#ffffff" opacity="0.7" />
-            <circle cx="11.5" cy="16.9" r="0.6" fill="#ffffff" opacity="0.7" />
+            <g strokeWidth="1.8" strokeLinecap="round">
+                <path d="M12 2.5v4.5" stroke="#f2cc4e" />
+                <path d="M12 17v4.5" stroke="#f2cc4e" />
+                <path d="M2.5 12H7" stroke="#ffffff" />
+                <path d="M17 12h4.5" stroke="#ffffff" />
+                <path d="M5.3 5.3l3.2 3.2" stroke="#ffffff" />
+                <path d="M15.5 15.5l3.2 3.2" stroke="#ffffff" />
+                <path d="M18.7 5.3l-3.2 3.2" stroke="#f2cc4e" />
+                <path d="M8.5 15.5l-3.2 3.2" stroke="#f2cc4e" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#ff5a6e" />
         </svg>
     );
 }
 
-function OrnamentIcon({ size = 20 }: { size?: number }) {
+// Dos copas de champagne brindando (para fondo oscuro)
+function ChampagneIcon({ size = 20 }: { size?: number }) {
     return (
         <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
-            <path d="M12 1.6v2.2" stroke="#f2cc4e" strokeWidth="1" strokeLinecap="round" />
-            <rect x="9.6" y="3.6" width="4.8" height="2.4" rx="0.7" fill="#d4a017" />
-            <circle cx="12" cy="14" r="8" fill="#c8102e" />
-            <path d="M5.1 17.6c2.2 2.4 7.2 3.7 11.4 1.4 1.4-.8 2.3-1.9 2.8-3.2C18.7 20.6 12 23 7.6 20.2c-1.2-.8-2.1-1.6-2.5-2.6z" fill="#8f0a20" opacity="0.65" />
-            <path d="M4.3 13.4c4.8 2.2 10.6 2.2 15.4 0" stroke="#f2cc4e" strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.9" />
-            <ellipse cx="8.6" cy="10.4" rx="1.7" ry="2.9" fill="#ffffff" opacity="0.4" transform="rotate(25 8.6 10.4)" />
+            <g transform="translate(8.2 12.5) rotate(-18)">
+                <path d="M-2.4 -8 L2.4 -8 L1.7 1 Q0 3 -1.7 1 Z" fill="#ffffff" fillOpacity="0.18" stroke="#ffffff" strokeWidth="1" strokeLinejoin="round" />
+                <path d="M-2.1 -4.5 L2.1 -4.5 L1.6 1 Q0 2.6 -1.6 1 Z" fill="#f2cc4e" />
+                <path d="M0 3 V8" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+                <path d="M-2.2 8.3 H2.2" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+                <circle cx="-0.6" cy="-1.5" r="0.5" fill="#ffffff" />
+                <circle cx="0.7" cy="-3" r="0.4" fill="#ffffff" />
+            </g>
+            <g transform="translate(15.8 12.5) rotate(18)">
+                <path d="M-2.4 -8 L2.4 -8 L1.7 1 Q0 3 -1.7 1 Z" fill="#ffffff" fillOpacity="0.18" stroke="#ffffff" strokeWidth="1" strokeLinejoin="round" />
+                <path d="M-2.1 -4.5 L2.1 -4.5 L1.6 1 Q0 2.6 -1.6 1 Z" fill="#f2cc4e" />
+                <path d="M0 3 V8" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+                <path d="M-2.2 8.3 H2.2" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+                <circle cx="0.6" cy="-1.5" r="0.5" fill="#ffffff" />
+                <circle cx="-0.7" cy="-3" r="0.4" fill="#ffffff" />
+            </g>
+            <path d="M12 1.2v3.2M10.4 2.8h3.2" stroke="#ff5a6e" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
     );
 }
 
-// Guirnalda de luces en la parte superior del hero (solo opacidad animada = liviana)
-const BULB_COLORS = ["#ff3b3b", "#ffc83d", "#3ddc84", "#4aa8ff"];
-const BULB_COUNT = 28;
+// Guirnalda de estrellas doradas y plateadas en la parte superior del hero (solo opacidad animada = liviana)
+const STAR_COLORS = ["#f2cc4e", "#e6edf5", "#ffd98a", "#ffffff"];
+const STAR_COUNT = 28;
 
-function XmasLights() {
+function NewYearGarland() {
     return (
-        <div className="xmas-lights" aria-hidden="true">
+        <div className="ny-garland" aria-hidden="true">
             <style>{`
-                .xmas-lights {
+                .ny-garland {
                     position: absolute;
                     top: 0;
                     left: 0;
@@ -63,26 +79,27 @@ function XmasLights() {
                     pointer-events: none;
                     z-index: 3;
                 }
-                .xmas-lights svg { flex: 0 0 auto; }
-                .xmas-bulb { animation: xmasTwinkle 1.8s ease-in-out infinite; }
-                @keyframes xmasTwinkle {
+                .ny-garland svg { flex: 0 0 auto; }
+                .ny-star { animation: nyTwinkle 1.8s ease-in-out infinite; }
+                @keyframes nyTwinkle {
                     0%, 100% { opacity: 1; }
-                    50%      { opacity: 0.35; }
+                    50%      { opacity: 0.3; }
                 }
                 @media (prefers-reduced-motion: reduce) {
-                    .xmas-bulb { animation: none; }
+                    .ny-star { animation: none; }
                 }
             `}</style>
-            {Array.from({ length: BULB_COUNT }, (_, i) => {
-                const color = BULB_COLORS[i % BULB_COLORS.length];
+            {Array.from({ length: STAR_COUNT }, (_, i) => {
+                const color = STAR_COLORS[i % STAR_COLORS.length];
                 return (
                     <svg key={i} viewBox="0 0 100 40" width="100" height="40">
-                        <path d="M0 2 Q50 22 100 2" stroke="#1b3a28" strokeWidth="1.6" fill="none" />
-                        <g className="xmas-bulb" style={{ animationDelay: `${(i % 4) * 0.45}s` }}>
-                            <circle cx="50" cy="20" r="10" fill={color} opacity="0.25" />
-                            <rect x="47" y="11" width="6" height="5" rx="1" fill="#1b3a28" />
-                            <ellipse cx="50" cy="21" rx="4.6" ry="6.2" fill={color} />
-                            <ellipse cx="48.5" cy="19" rx="1.2" ry="2" fill="#ffffff" opacity="0.55" />
+                        <path d="M0 2 Q50 22 100 2" stroke="#9aa7b5" strokeWidth="1.4" fill="none" />
+                        <g className="ny-star" style={{ animationDelay: `${(i % 4) * 0.45}s` }}>
+                            <circle cx="50" cy="22" r="11" fill={color} opacity="0.22" />
+                            <polygon
+                                points="50,13 52.6,19.4 59.5,19.9 54.2,24.4 55.9,31.1 50,27.5 44.1,31.1 45.8,24.4 40.5,19.9 47.4,19.4"
+                                fill={color}
+                            />
                         </g>
                     </svg>
                 );
@@ -131,7 +148,7 @@ export default function VideoBanner({ showSubtitle = true }: VideoBannerProps) {
 
                 <div className={styles.heroOverlay}></div>
 
-                <XmasLights />
+                <NewYearGarland />
 
                 <div className={styles.heroContent}>
                     <svg className={styles.flairSvg} viewBox="0 0 24 24">
@@ -144,8 +161,10 @@ export default function VideoBanner({ showSubtitle = true }: VideoBannerProps) {
                     <h1 className={styles.heroTitle}>We&apos;ve Got You Covered</h1>
                     {showSubtitle && (
                         <>
+                            {/* Año Nuevo — quitar la insignia y la guirnalda después de la primera semana de enero */}
                             <p className={styles.heroSubtitle}>
-                                Wishing every family a warm and joyful holiday season
+                                Here&apos;s to a strong roof and a great year ahead
+                                {/*Wishing every family a warm and joyful holiday season*/}
                                 {/*Grateful for the families who trust us with their homes*/}
                                 {/*A Strong Roof Makes a Cozy Fall*/}
                                 {/*Chicago&apos;s Trusted Roofing & Storm Recovery Team*/}
